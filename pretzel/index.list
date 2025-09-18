@@ -1,0 +1,23 @@
+
+this directory	& Main directory of the Pretzel distribution
+COPYING		& Copying Conditions (GNU GPL)
+Makefile	& Top Level Makefile
+README		& README file of Pretzel
+TODO		& List of things to do
+alloca.c	& Fix to the GNU malloc function
+attr		& The Attribute class
+bin		& binaries
+contrib		& Contributed software (noweb stuff is here)
+diary		& Diary of Pretzel
+diary-1.1	& Diary of Pretzel up to version 1.1
+doc		& Documentation (PretzelBook is here)
+fgrammar	& Prettyprinter generator function
+ftokens		& Prettyprinting scanner
+include		& include files for runtime library
+index.html	& this file
+index.list	& list of files for index.html
+languages	& example plain Pretzel grammars
+main		& The main Pretzel program
+man		& Manual pages
+output		& The Output class
+pretzel-it	& The pretzel-it shell script

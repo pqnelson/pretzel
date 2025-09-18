@@ -1,0 +1,256 @@
+.\" $Id: pretzel-it.1,v 2.3 1998/04/25 08:10:58 gaertner Exp $
+.\" manpage for pretzel-it!
+.TH pretzel-it 1 "June 11, 1998"
+.ds ]W Release 2.0k: June 1998
+.SH NAME
+pretzel-it \- use Pretzel to build a prettyprinter
+.SH SYNOPSIS
+pretzel-it [-iqvdnh] language ppname
+.SH DESCRIPTION
+Pretzel-it is a shell script that uses
+.B pretzel(1)
+to build a simple prettyprinter executable. It minimizes building
+a Pretzel prettyprinter to just one shell command. See
+.B pretzel(1)
+for a general overview and a description of the input files.
+
+You have to provide the same two input files to pretzel-it as to
+pretzel. These two files
+are called the
+.B formatted token file
+(suffix
+.BR .ft )
+and the
+.B formatted grammar file
+(suffix
+.BR .fg ).
+Both files need to have the same prefix
+.BR language .
+From this input, pretzel-it generates an executable
+prettyprinter called
+.BR ppname .
+.SS Example
+Say, you have written two files
+.B foo.ft
+and
+.B foo.fg
+that contain the prettyprinting information for your favourite
+programming language
+.IR foo .
+To get an executable prettyprinter
+.B foopp
+for it, simply type:
+
+.RS
+.B
+pretzel-it foo foopp
+.RE
+
+.SH "OPTIONS"
+Pretzel-it has the following options:
+.RS
+.TP
+.B -i
+Don't remove intermediate products of pretzeling.
+.TP
+.B -q
+Run quietly.
+.TP
+.B -v
+Verbose mode, print shell commands before invoking (for debugging).
+.TP
+.B -d
+Turn prettyprinter debugging features on by default; also produce a
+detailed diagnosis file (suffix
+.BR .output )
+that contains a detailed analysis of the grammar
+and possible problems with it (to ease debugging the prettyprinting grammar).
+.TP
+.B -h
+Print full usage message.
+.TP
+.B -n
+Noweb mode. See section
+.B Interfacing with noweb(1)
+below.
+.RE
+
+
+.SH "THE GENERATED PRETTYPRINTER"
+The generated executable will be a program that reads source
+code from the standard input and will write prettyprinted
+code to the standard output. The prettyprinted code can be
+typeset using
+.B latex
+together with the
+.B pretzel-latex
+document style.
+.SS Example
+Say, you have built
+.B foopp
+already and have a scrap of source code in a file
+.BR bar.foo .
+Type
+
+.RS
+.B
+foopp <bar.foo >bar.tex
+.RE
+
+and the prettyprinter will prettyprint the code and write
+LaTeX code to
+.BR bar.tex .
+To use this code in your documents, simple include the
+.B pretzel-latex
+document style and include the file inside the new
+.B ppcode
+LaTeX environment. Here's a minimal LaTeX file to look
+at the prettyprinted code:
+
+.RS
+.PD 0
+.B
+\edocumenstyle[pretzel-latex]{article}
+.PP
+.B
+\ebegin{document}
+.PP
+.B
+\ebegin{ppcode}
+.PP
+.B
+  \einput{foo.tex}
+.PP
+.B
+\eend{ppcode}
+.PP
+.B
+\eend{document}
+.RE
+.PD
+
+.SH "INTERFACING WITH NOWEB"
+Using the
+.BR -n
+option will produce a prettyprinting filter
+.BR ppname
+compatible to Norman Ramsey's
+.BR noweb(1)
+literate programming system. The filter can be inserted into the noweb
+pipeline using noweave's
+.BR -filter
+option.
+
+For example, you can build a noweb prettyprinting filter for Pascal
+by issuing
+
+.RS
+.B
+pretzel-it -n pascal prettypascal
+.RE
+
+inside the
+.B languages/pascal
+directory, you'll get a prettyprinting filter
+.B prettypascal .
+This filter then can be used within
+.B noweave(1)
+by saying:
+
+.RS
+.B
+noweave -filter prettypascal foo.nw > foo.tex
+.RE
+
+This will prettyprint all code chunks using the Pascal prettyprinter.
+You will need to include the
+.B pretzel-noweb.sty
+LaTeX document style after including the
+.B noweb.sty (
+see
+.B nowebstyle(1) )
+to get the output typeset correctly by LaTeX.
+
+You can get debugging output from the prettyprinting filter by
+setting the environment variable
+.B PRETZEL_NOWEB_DEBUG
+to a non-null value, e.g. in the
+.B bash(1)
+shell by saying:
+
+.RS
+.B
+export PRETZEL_NOWEB_DEBUG=on
+.RE
+
+Debug output stops only when the value is explicitly unset (in
+.B bash(1)
+this is the
+.B unset
+builtin command.
+
+The noweb option at present works only for LaTeX as target typesetter.
+If the prettyprinter experiences problems when prettyprinting a
+certain code chunk, it automatically switches to standard verbatim
+output of noweb. Through the inclusion of code within rules of the
+formatted grammar file it is possible to automate indexing. For more
+information see chapters 3 and 4 of the Pretzelbook, contained in the Pretzel
+distribution.
+
+.SH CAVEATS
+The pretzel-it shell script can only be run if the environment variables
+.B PRETZEL_LIBDIR
+and
+.B PRETZEL_INCLUDE
+are set to the Pretzel library directory (/usr/lib/pretzel on Debian
+systems) and the Pretzel include directory (/usr/include/pretzel on
+Debian systems). During execution, pretzel-it might issue warnings that
+are due to the programs it invokes (pretzel-it invokes
+.BR pretzel(1) ", " flex(1) ", " bison(1)
+and the GNU C++ compiler).
+
+The
+.B -n
+(noweb) option works only for LaTeX as target typesetter and is
+still very much experimental.
+
+.SH FILES
+.PD 0
+.TP 30
+.B /usr/lib/pretzel/libpretzel.a
+pretzel runtime library.
+.TP
+.B /usr/include/pretzel
+directory for runtime library include files.
+.TP
+.B /usr/include/pretzel/pscan.h
+.TP
+.B /usr/include/pretzel/pparse.h
+template headers for the generated functions.
+.TP
+.B /usr/lib/texmf/tex/latex/pretzel/pretzel-latex.sty
+LaTeX style to typeset Pretzel output.
+.TP
+.B /usr/lib/pretzel/plainpp.o
+simple main program linked to the prettyprinter object
+generated by Pretzel.
+.TP
+.B /usr/lib/pretzel/plaindpp.o
+simple main program linked to the prettyprinter object
+generated by Pretzel with debug features.
+.B /usr/lib/pretzel/nowebpretzelpp.o
+main program the interfaces the Preztel prettyprinter with noweb.
+.PD
+.SH "SEE ALSO"
+.PD 0
+pretzel(1), noweb(1)
+.PP
+.I "The Pretzelbook"
+by Felix Gaertner, included in the
+Pretzel distribution.
+.PP
+The Pretzel homepage on the WWW at
+.B http://www.iti.informatik.tu-darmstadt.de/~gaertner/pretzel
+.PD
+.SH AUTHOR
+Felix Gaertner, email: fcg@acm.org

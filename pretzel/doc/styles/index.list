@@ -1,0 +1,8 @@
+index.html & LaTeX styles for Pretzel
+Makefile & The Makefile
+moreverb.sty & non-standard style (by AJCD 20 Sep 91) used by pretzeldoc.sty
+pretzel-latex.sty & LaTeX style for typesetting plain Pretzel prettyprinted code
+pretzel-noweb-style.nw & noweb source of the pretzel-noweb.sty, the LaTeX style for typesetting noweb documents that use a Pretzel prettyprinting filter
+pretzel-noweb.sty & generated from pretzel-noweb-style.nw
+pretzel.sty & Old style for use with project report
+pretzeldoc.sty & New style used for the project documentation (both source code and documentation)

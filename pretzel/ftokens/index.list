@@ -1,0 +1,9 @@
+this directory & prettyprinting scanner generator
+Makefile & the Makefile
+README & more information
+ftokens.nw & tester for this module (reads a .ft file from stdin and writes flex source to stdout)
+ftparse.nw & the specs and implementation of the generator of the prettyprinting scanner
+ftscan.nw & specs and implementation of scanner for .ft files
+pascal.ft & test input for regression test
+test.output.correct & correct test output
+

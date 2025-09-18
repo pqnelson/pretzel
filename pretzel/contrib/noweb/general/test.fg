@@ -1,0 +1,14 @@
+/* pretzel formatted grammar for testing the noweb filter */
+
+%token ID_TYPE SEMI
+
+
+%%
+
+stmt         : id 
+	     | id SEMI stmt		{ $1 $2 force "\n" $3 }
+;
+
+id	: ID_TYPE
+;
+

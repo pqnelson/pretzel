@@ -1,0 +1,14 @@
+this directory & Interface between noweb and Pretzel
+Makefile & The Makefile
+README & more Information
+columns.nw & files from the noweb distribution needed here
+errors.nw &
+getline.nw &
+match.nw &
+strsave.nw &
+pretty.nw &
+nowebpretzelpp.nw & the actual interface file
+test.fg & Test files
+test.ft & 
+testcode.nw & 
+

@@ -1,0 +1,21 @@
+/* simpas.ft -- a simple pretzel example */
+
+%%
+
+";"            SEMI
+"="            |
+"<"            |
+">"            |
+"<="           |
+">="           |
+":="           BINOP
+"if"           IF
+"then"         THEN
+"else"         ELSE
+"begin"        BEG
+"end"          END
+[0-9]+         NUM
+
+[a-zA-Z][a-zA-Z0-9]*    ID
+
+[\t\ \n]       // eat up whitespace

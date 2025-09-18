@@ -1,0 +1,4 @@
+A simple PASCAL example
+
+for i:=0 to 10 do\pretzelindent{}\pretzelforce{}begin\pretzelindent{}\pretzelforce{}writeln(i);\pretzeloutdent{}\pretzelforce{}end;\pretzeloutdent{}\pretzelforce{}
+

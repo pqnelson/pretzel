@@ -1,0 +1,7 @@
+this directory & Directory of the Attribute class
+Makefile	& Makefile
+attr-specs.dvi.gz & Attribute specifications
+attr.nw		& Attribute class noweb source
+attrtest.nw	& Attribute class tester noweb source
+test.output.correct & correct test output for regression test
+

@@ -1,0 +1,12 @@
+this directory & the first Pretzel input: a prettyprinter for PASCAL
+Makefile & example Makefile for making a pretzel prettyprinter (targets see README)
+README & more information
+pascal.fg & formatted grammar file for pascal
+pascal.ft & formatted tokens file for pascal
+wurzel.pas & a few pascal examples
+gauss.pas &
+ml.pas &
+nice.pas &
+pprinted.tex & TeX code output by the pretzel prettyprinter
+frame.tex & A TeX file that can be used as a frame for the prettyprinted text (it includes pprinted.tex)
+multiple.nw & A program to test multiple prettyprinters in a single source (is rather old)

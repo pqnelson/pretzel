@@ -1,0 +1,24 @@
+README for the output subdirectory of Pretzel
+
+It contains the following files:
+
+
+README			this file
+Makefile
+
+asciioutput.dvi.gz	an explanation of the asciioutput class
+asciioutput.nw		source of the asciioutput class
+
+blankoutput.nw		a template output for new output subclasses
+
+output-specs.dvi.gz	specifications of the output class
+output.nw		source of the output class
+
+outtest.nw		tester for the output class
+
+test.output.correct	needed for regression test
+
+
+If you are planning to build a new type of Output, look into
+blankoutput.nw
+

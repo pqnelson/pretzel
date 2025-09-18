@@ -1,0 +1,11 @@
+this directory & the Output class
+README & more information
+Makefile & the makefile
+asciioutput.dvi & an explanation of the asciioutput class
+asciioutput.nw & noweb source of the asciioutput class
+blankoutput.nw & a template output for new output subclasses
+output-specs.dvi & specifications of the output class
+output.nw & source of the output class
+outtest.nw & tester for the output class
+test.output.correct & needed for regression test
+

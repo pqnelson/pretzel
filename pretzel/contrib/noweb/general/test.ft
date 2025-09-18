@@ -1,0 +1,13 @@
+/* this is a test formatted token file for a dumb prettyprinter.
+ */
+
+
+%%
+
+; 			SEMI
+
+[a-zA-Z][a-zA-Z0-9]*    ID_TYPE    // identifiers
+
+[\t\ \n]          // eat up whitespace
+
+.                 // eat up other non matching characters

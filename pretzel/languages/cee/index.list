@@ -1,0 +1,8 @@
+this directory & a Pretzel input for prettyprinting simple C
+Makefile & the Makefile
+cee.fg & Pretzel input files
+cee.ft & 
+complex-example.c & a complex example for testing
+example.c & a more simple example for testing
+fullexample.ps & output produced by a test run
+fullexample.tex & frame of prettyprinted code

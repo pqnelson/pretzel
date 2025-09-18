@@ -1,0 +1,12 @@
+/* pretzel formatted grammar for testing */
+
+%token ID_TYPE
+
+
+%%
+
+stmt         : ID_TYPE         { $1 + force + "\n" }
+;
+
+
+

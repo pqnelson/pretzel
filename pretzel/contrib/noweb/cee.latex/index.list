@@ -1,0 +1,6 @@
+this directory & a noweb prettyprinter for C and LaTeX (experimental)
+Makefile & the Makefile
+README & more information
+cee.fg & Pretzel formatted grammar
+cee.ft & Pretzel formatted tokens
+ceetest.nw & Test file

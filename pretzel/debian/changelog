@@ -1,0 +1,10 @@
+pretzel (2.0i-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Anthony Towns <ajt@debian.org>  Wed, 20 May 1998 18:59:40 +1000
+
+Local variables:
+mode: debian-changelog
+add-log-mailing-address: "Anthony Towns <ajt@debian.org>"
+End:

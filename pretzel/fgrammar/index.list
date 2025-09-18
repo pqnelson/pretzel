@@ -1,0 +1,8 @@
+this directory & the prettyprinting parser generator
+Makefile & the Makefile
+README & more information
+fgparse.nw & specs and implementation of the generator class
+fgrammar.nw & tester for the module
+fgscan.nw & specs and implementation of a scanner for formatted grammar files.
+pascal.fg & test input for regression test
+test.output.correct & correct test output of fgrammar for regression test

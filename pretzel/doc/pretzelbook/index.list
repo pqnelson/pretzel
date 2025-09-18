@@ -1,0 +1,11 @@
+this directory & The PretzelBook
+Makefile & The Makefile
+example-frame.tex & frame to view the small example in small-example.tex
+pretzelbook-1st-ed.dvi & 1st Edition of the PretzelBook (Dec 16 1996)
+pretzelbook.dvi & second edition of the PretzelBook (Jul 9 1997)
+pretzelbook.tex & LaTeX source of PretzelBook
+simpas.fg & small example of formatted grammar file (link)
+simpas.ft & small example of formatted token file (link)
+small-example.simpas & Example in simple PASCAL
+small-example.tex & result from prettyprinting small-example.simpas with the prettyprinter specified in simpas.ft and simpas.fg
+

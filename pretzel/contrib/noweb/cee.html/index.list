@@ -1,0 +1,13 @@
+this directory & experiments with Pretzel, noweb and HTML
+Makefile & The Makefile
+README & more Information
+cee2html.fg & simple formatted grammar for C
+cee2html.ft & simple formatted tokens for C
+cee2htmltest-sample.html & sample output of a noweb run
+cee2htmltest.nw	& test file for the prettyprinter
+prettycee2html.nw & non-standard interface between Pretzel and noweb
+(replaces ../general/nowebpretzelpp.nw when linking)
+
+
+
+

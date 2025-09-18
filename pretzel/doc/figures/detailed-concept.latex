@@ -1,0 +1,64 @@
+\setlength{\unitlength}{0.012500in}%
+%
+\ifx \SetFigFont\undefined
+  \begingroup\makeatletter
+  % extract first six characters in \fmtname
+  \def\x#1#2#3#4#5#6#7\relax{\def\x{#1#2#3#4#5#6}}%
+  \expandafter\x\fmtname xxxxxx\relax \def\y{splain}%
+  \ifx\x\y   % LaTeX or SliTeX?
+  \gdef\SetFigFont#1#2#3{%
+    \ifnum #1<17\tiny\else \ifnum #1<20\small\else
+    \ifnum #1<24\normalsize\else \ifnum #1<29\large\else
+    \ifnum #1<34\Large\else \ifnum #1<41\LARGE\else
+       \huge\fi\fi\fi\fi\fi\fi
+    \csname #3\endcsname}%
+  \else
+  \gdef\SetFigFont#1#2#3{\begingroup
+    \count@#1\relax \ifnum 25<\count@\count@25\fi
+    \def\x{\endgroup\@setsize\SetFigFont{#2pt}}%
+    \expandafter\x
+      \csname \romannumeral\the\count@ pt\expandafter\endcsname
+      \csname @\romannumeral\the\count@ pt\endcsname
+    \csname #3\endcsname}%
+  \fi
+  \endgroup
+\fi
+\begin{picture}(210,229)(0,588)
+\thinlines
+\put(180,750){\vector( 0,-1){ 36}}
+\put(180,702){\vector( 0,-1){ 27}}
+\put(180,642){\vector( 0,-1){ 45}}
+\put(180,798){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}grammar file}}}
+\put(180,756){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}Bison source}}}
+\put(180,705){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}C++ code}}}
+\put(180,663){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}prettyprinting}}}
+\put(177,588){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}prettyprinter}}}
+\put(186,780){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}pretzel}}}
+\put(186,729){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}Bison}}}
+\put(186,684){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}CC}}}
+\put(180,810){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}formatted}}}
+\put(180,651){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}parser}}}
+\put(105,717){\makebox(0,0)[b]{\smash{\SetFigFont{7}{8.4}{}common}}}
+\put(105,708){\makebox(0,0)[b]{\smash{\SetFigFont{7}{8.4}{}token header}}}
+\put(180,795){\vector( 0,-1){ 27}}
+\put( 30,795){\vector( 0,-1){ 30}}
+\put( 30,651){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}scanner}}}
+\put( 30,750){\vector( 0,-1){ 36}}
+\put( 30,699){\vector( 0,-1){ 27}}
+\put( 30,648){\line( 0,-1){ 30}}
+\put( 30,618){\vector( 1, 0){141}}
+\multiput(174,741)(-8.62500,0.00000){9}{\makebox(0.1111,0.7778){\SetFigFont{5}{6}{rm}.}}
+\multiput(105,741)(0.00000,-7.50000){3}{\makebox(0.1111,0.7778){\SetFigFont{5}{6}{rm}.}}
+\multiput(105,702)(0.00000,-6.00000){2}{\makebox(0.1111,0.7778){\SetFigFont{5}{6}{rm}.}}
+\put( 36,696){\vector(-1, 0){0}}
+\multiput(105,696)(-8.62500,0.00000){8}{\makebox(0.1111,0.7778){\SetFigFont{5}{6}{rm}.}}
+\put( 30,798){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}token file}}}
+\put( 30,756){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}flex source}}}
+\put( 30,705){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}C++ code}}}
+\put( 30,663){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}prettyprinting}}}
+\put( 33,780){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}pretzel}}}
+\put( 33,729){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}flex}}}
+\put( 36,684){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{it}CC}}}
+\put( 75,621){\makebox(0,0)[lb]{\smash{\SetFigFont{10}{12.0}{}is called by}}}
+\put( 30,810){\makebox(0,0)[b]{\smash{\SetFigFont{10}{12.0}{}formatted}}}
+\end{picture}

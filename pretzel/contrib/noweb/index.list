@@ -1,0 +1,5 @@
+this directory & noweb prettyprinters for Pretzel by Felix Gaertner
+cee.html & Test of C with HTML as back end
+cee.latex & rudimentary C with LaTeX as target
+general & general stuff for interfacing with noweb
+java.latex & good Java prettyprinter that also does indexing

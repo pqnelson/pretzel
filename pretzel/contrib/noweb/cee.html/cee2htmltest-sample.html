@@ -1,0 +1,347 @@
+<html><head><title> cee2htmltest.nw</title></head><body>
+This is a small file ment to test the <b>noweb</b> prettyprinting
+filter for C and HTML.<p>
+
+Fist some simple noweb stuff.<p>
+
+<pre><dfn>&lt;*&gt;=</dfn>
+<i>&lt;a chunk&gt;</i></pre><p>
+
+An empty chunk.<p>
+
+<pre><dfn>&lt;a chunk&gt;=</dfn>
+<i>&lt;a chunk&gt;</i></pre><p>
+
+<pre><dfn>&lt;a chunk&gt;+=</dfn>
+<i>&lt;another chunk&gt;</i><i>&lt;and still another chunk&gt;</i></pre><p>
+
+Now let's start with some C stuff.<p>
+
+<pre><dfn>&lt;some variable declarations&gt;=</dfn>
+<b>int</b> <i>an_int</i>,
+<i>another_int</i>,
+<i>and_still_another_int</i>;
+<b>char</b> <i>c</i>,
+<i>d</i>;
+<b>float</b> <i>a</i>,
+<i>b</i>;
+<b>float</b> <i>pi</i>;
+<b>double</b> <i>a</i>,
+<i>b</i>,
+<i>c</i>,
+<i>e</i>,
+<i>f</i>,
+<i>g</i>;
+</pre><p>
+
+<pre><dfn>&lt;some modified variable declarations&gt;=</dfn>
+<b>short</b> <i>i1</i>;
+<b>short</b> <b>int</b> <i>i2</i>;
+<b>long</b> <i>i3</i>;
+<b>long</b> <b>int</b> <i>i4</i>;
+<b>long</b> <b>double</b> <i>doublette</i>;
+<b>unsigned</b> <b>int</b> <i>big_one</i>;
+<b>signed</b> <b>char</b> <i>odd_one</i>;
+</pre><p>
+
+<pre><dfn>&lt;some initialized variables&gt;=</dfn>
+<b>int</b> <i>i</i>=1234;
+<b>int</b> <i>a</i>,
+<i>b</i>,
+<i>i</i>,
+<i>g</i>,
+<i>l</i>,
+<i>o</i>,
+<i>n</i>,
+<i>g</i>,
+<i>r</i>,
+<i>o</i>,
+<i>w</i>,
+<i>o</i>,
+<i>f</i>,
+<i>in</i>,
+<i>t</i>,
+<i>e</i>,
+<i>g</i>,
+<i>e</i>,
+<i>r</i>,
+<i>s</i>;
+<b>long</b> <i>l</i>=123456789<i>L</i>;
+</pre><p>Let's try some octal and other esoteric stuff.
+
+<pre><dfn>&lt;some more initialized variables&gt;=</dfn>
+<b>float</b> <i>f1</i>=123.4,
+<i>f2</i>=1 <i>e</i>-2,
+<i>f3</i>=1;
+<b>int</b> <i>octal_int</i>=0777;
+</pre><p>The first line is an unsigned long with value 15.
+
+<pre><dfn>&lt;some more initialized variables&gt;+=</dfn>
+<b>int</b> <i>hex_int</i>=0<i>x1f</i>;
+<b>float</b> <i>pi</i>=3.141,
+<i>pi2</i>;
+<b>long</b> <i>hex_long</i>=0<i>XFUL</i>;
+<b>char</b> <i>initialized_char</i>='c',
+<i>another_one</i>='x',
+<i>difficult_ones</i>=<i>n</i>,
+<i>another_difficult_one</i>=777,
+<i>bell</i>=007;
+</pre><p>
+
+<pre><dfn>&lt;some constants&gt;=</dfn>
+<b>const</b> <b>float</b> <i>e</i>=2.71828182845905;
+<b>const</b> <b>char</b> <i>msg</i>[]="warning: ";i>;
+</pre><p>
+
+Now for some pointers and arrays.
+
+<pre><dfn>&lt;some pointers&gt;=</dfn>
+<b>int</b> *<i>ip</i>;
+<b>int</b> <i>int_array</i>[];
+<b>int</b> <i>int_array</i>[1000];
+<b>char</b> *<i>a_string</i>;
+<b>char</b> **<i>an_array_of_strings</i>;
+<b>char</b> *<i>s</i>="a string!";
+<b>int</b> ****<i>hey</i>;
+<b>int</b> ****<i>hey_hoh</i>;
+<b>int</b> *<i>zero</i>=NULL;
+</pre><p>
+
+<pre><dfn>&lt;some big initializers&gt;=</dfn>
+<i>int_array</i>[]<i>int_array</i>[];
+</pre><p>
+
+Now for some operators.
+
+<pre><dfn>&lt;some operators&gt;=</dfn>
+<i>x</i>+<i>x</i>;
+<i>x</i>-<i>x</i>;
+<i>x</i>*<i>x</i>;
+<i>x</i>&lt;<i>x</i>;
+<i>x</i>%<i>x</i>;
+<i>x</i>&lt;<i>y</i>;
+<i>x</i>&lt;=<i>y</i>;
+<i>x</i>&gt;=<i>y</i>;
+<i>x</i>&gt;<i>y</i>;
+<i>x</i>==<i>y</i>;
+<i>x</i>!=<i>y</i>;
+<i>x</i>&amp;<i>y</i>;
+<i>x</i>&amp;&amp;<i>y</i>;
+<i>x</i>|<i>y</i>;
+<i>x</i>||<i>y</i>;
+~<i>x</i>;
+++<i>x</i>;
+<i>x</i>++;
+--<i>x</i>;
+<i>x</i>--;
+<i>x</i>+=2;
+<i>x</i>-=2;
+<i>x</i>*=2;
+<i>x</i>&lt;=2;
+</pre><p>
+
+<pre><dfn>&lt;conditional expressions&gt;=</dfn>
+<i>a</i>/i>-<i>x</i>;
+</pre><p>
+
+<pre><dfn>&lt;referncing and derefencing&gt;=</dfn>
+<i>p</i>=&amp;<i>i</i>;
+<i>c</i>=*<i>a</i>;
+<i>cc</i>=<i>a</i>-><i>b</i>;
+<i>ccc</i>=<i>a</i>.<i>b</i>;
+</pre><p>
+
+\section{Control Flow}
+
+<pre><dfn>&lt;some conditionals&gt;=</dfn>
+<b>if</b> (<i>a</i>==1)<i>s</i>=1;
+<b>else</b><i>s</i>=2;
+<b>if</b> (<i>a</i>)  
+</pre><p>
+
+<pre><dfn>&lt;happy if's&gt;=</dfn>
+<b>if</b> (<i>a</i>!=0)
+  {
+    <i>b</i>=1;
+    <i>c</i>=2;
+  }
+  <b>if</b> (<i>n</i>&gt;0)<b>if</b> (<i>a</i>&gt;<i>b</i>)<i>z</i>=<i>a</i>;
+      <b>else</b><i>z</i>=<i>b</i>;
+      
+    
+  
+</pre><p>
+
+<pre><dfn>&lt;some else-if's&gt;=</dfn>
+<b>if</b> (<i>a</i>==<i>b</i>)<i>s1</i>();
+  <b>else</b><b>if</b> (<i>a</i>!=<i>b</i>)<i>s2</i>();
+      <b>else</b><i>s3</i>();
+      
+    
+  
+</pre><p>
+
+<pre><dfn>&lt;switch and alike&gt;=</dfn>
+<b>switch</b> (<i>a</i>)
+  {
+    <b>case</b> 1:<i>s1</i>;
+    <b>break</b>;
+    <b>case</b> 2:<i>s2</i>;
+    <b>break</b>;
+    <b>default</b>:<i>s3</i>;
+  }
+  
+</pre><p>
+
+<pre><dfn>&lt;some loops&gt;=</dfn>
+<b>for</b>(<i>i</i>=0;<i>isspace</i>(<i>s</i>[<i>i</i>]);<i>i</i>++);;) {
+  do_forever = 1;
+}
+while (c < 100) c++;
+while (c<1000
+</pre><p>
+
+<pre><dfn>&lt;labels and goto&gt;=</dfn>
+<b>for</b>(<i>i</i>=1;<i>i</i>&lt;10;<i>i</i>++)
+  {
+    <b>if</b> (<i>disaster</i>)<i>goto</i> <i>error</i>;
+    
+  }
+  
+<i>error</i>:<i>i</i>=42;
+</pre><p>
+
+
+<h1>Constructed Types</h1>
+
+Types defined by <code>typedef</code> should be handled like normal types and
+be typeset just like them.<p>
+
+<pre><dfn>&lt;a few typedefs&gt;=</dfn>
+<b>typedef</b> <b>int</b> <i>Length</i>;
+<b>typedef</b> <b>char</b> *<i>String</i>;
+<i>Length</i> <i>len</i>;
+<i>Length</i> <i>len</i>,
+<i>maxlen</i>;
+</pre><p>
+
+Let's see if if works in another chunk too.<p>
+
+<pre><dfn>&lt;a few typedefs&gt;+=</dfn>
+<i>String</i> <i>a_string</i>;
+<i>Length</i> <i>first</i>=100;
+</pre><p>
+
+
+
+
+
+<h1>Hard Stuff</h1>
+
+<pre><dfn>&lt;Chop resulting text into lines and send them to application&gt;=</dfn>
+<b>char</b> *<i>entire_pped_code</i>=<i>has_been_pped</i>.<i>str</i>();
+(<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+<i>STRING</i>,
+" ");
+(<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+<i>LITERAL</i>,
+"\\begin{ppcode}");
+<b>char</b> *<i>line</i>=<i>strtok</i>(<i>entire_pped_code</i>,
+"\n");
+<b>do</b>
+{
+  <b>if</b> (<i>strlen</i>(<i>line</i>)==0)
+    {
+      (<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+      <i>NEWLINE</i>,
+      NULL);
+      <b>continue</b>;
+    }
+    <b>if</b> (*<i>line</i>=='@')
+      {
+        (<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+        <i>WHATSIT</i>,
+        <i>line</i>);
+      }
+      <b>else</b>
+        {
+          (<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+          <i>LITERAL</i>,
+          <i>line</i>);
+          (<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+          <i>NEWLINE</i>,
+          NULL);
+        }
+        
+      
+    
+  
+}
+<b>while</b> ((<i>line</i>=<i>strtok</i>(NULL,
+"\n"))!=NULL);
+(<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+<i>LITERAL</i>,
+"\\end{ppcode}");
+</pre><p>Finally, it's our responsibility to cleanup the output <code>strstream</code>,
+because we've called the <code>str()</code> function on it.<p>
+
+<pre><dfn>&lt;Chop resulting text into lines and send them to application&gt;+=</dfn>
+<b>delete</b> <i>entire_pped_code</i>;/i>.<i>str</i>();
+(<i>pp</i>-><i>ppcb</i>)(<i>pp</i>-><i>user_data</i>,
+<i>STRING</i>,
+" ");
+(<i>p
+</pre><p>
+
+
+Some more hard stuff (taken from <code>t1.w</code>).<p>
+
+<pre><dfn>&lt;main&gt;=</dfn>
+<i>mlp</i>=NULL;
+/* init match list pointer */
+<i>mp</i>=<i>mlp</i>;
+<i>hp</i>=<i>rp</i>-><i>right</i>;
+/* point |hp| to beginning of round list */
+<b>while</b> (<i>hp</i>!=NULL)
+  {
+    <b>if</b> (<i>hp</i>-><i>type</i>==<i>matches</i>)
+      {
+        <b>if</b> (<i>mp</i>==NULL)
+          {
+            /* take this node as hew head */
+            <i>mp</i>=<i>new_node</i>();
+            <i>check_node</i>(<i>mp</i>);
+            <i>mp</i>-><i>type</i>=<i>matches</i>;
+            <i>mp</i>-><i>right</i>=<i>hp</i>-><i>right</i>;
+            <i>mp</i>-><i>left</i>=NULL;
+            /* terminate list */
+            <i>mlp</i>=<i>mp</i>;
+          }
+          <b>else</b>
+            {
+              /* add this one to the back */
+              <i>mp</i>-><i>left</i>=<i>new_node</i>();
+              <i>check_node</i>(<i>mp</i>-><i>left</i>);
+              <i>mp</i>=<i>mp</i>-><i>left</i>;
+              <i>mp</i>-><i>type</i>=<i>matches</i>;
+              <i>mp</i>-><i>right</i>=<i>hp</i>-><i>right</i>;
+              <i>mp</i>-><i>left</i>=NULL;
+              /* terminate list */
+            }
+            
+          
+        
+      }
+      <i>hp</i>=<i>hp</i>-><i>left</i>;
+      /* look at next item of the list */
+    
+  }
+  
+</pre><p>
+
+That's it.<p>
+
+
+
+</body></html>
+
